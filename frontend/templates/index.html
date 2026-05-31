@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Speech Analysis — Neurolyn{% endblock %}
+
+{% block content %}
+<div class="container py-2">
+  <div class="alert alert-warning d-flex gap-2 align-items-start mb-4" role="alert">
+    <i class="bi bi-exclamation-triangle-fill flex-shrink-0 mt-1"></i>
+    <small><strong>Medical Disclaimer:</strong>
+      This tool is a screening aid only. Results must be reviewed by a
+      qualified clinician and must not be used as the sole basis for any
+      clinical decision.
+    </small>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header fw-semibold bg-white py-3">
+          <i class="bi bi-mic-fill text-primary me-2"></i>
+          Step 1 — Provide Audio Sample
+        </div>
+        <div class="card-body">
+          <label for="audioFile" class="upload-zone w-100 text-center p-5 border border-2 border-dashed rounded-3 mb-3 cursor-pointer" id="uploadZone" style="cursor:pointer; display: block; background: #f8f9fa;">
+            <i class="bi bi-cloud-upload fs-1 text-primary d-block mb-2"></i>
+            <span class="fw-bold">Drag & drop or click to upload</span><br>
+            <small class="text-muted">WAV · MP3 · OGG · FLAC (max 50 MB)</small>
+            <input type="file" id="audioFile" accept=".wav,.mp3,.ogg,.flac,.m4a,.webm" class="d-none" onchange="onFileChosen(this)"/>
+          </label>
+
+          <div id="fileChosen" class="d-none alert alert-info py-2 mb-3">
+            <i class="bi bi-music-note-beamed me-1"></i>
+            <span id="fileChosenName"></span>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <hr class="flex-grow-1 m-0"><span class="text-muted small">OR</span><hr class="flex-grow-1 m-0">
+          </div>
+
+          <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-danger px-4 py-2" id="recordBtn" onclick="toggleRecording()">
+              <i class="bi bi-record-circle me-2" id="recordIcon"></i>
+              <span id="recordBtnTxt">Start Recording</span>
+            </button>
+            <span id="recTimer" class="text-muted small fw-semibold">00:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header fw-semibold bg-white py-3">
+          <i class="bi bi-cpu text-primary me-2"></i>
+          Step 2 — Analyse & Review Results
+        </div>
+        <div class="card-body d-flex flex-column gap-3">
+          <button class="btn btn-primary btn-lg w-100" id="analyseBtn" onclick="analyseSpeech()">
+            <span id="analyseTxt">Analyse Speech</span>
+            <span id="analyseSpinner" class="spinner-border spinner-border-sm d-none ms-2"></span>
+          </button>
+
+          <div id="resultCard" class="d-none">
+            <div class="card border-0 bg-light p-3">
+              <div class="card-body p-0">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold text-muted small text-uppercase">Speech Score</span>
+                  <span class="badge bg-secondary" id="riskBadge">—</span>
+                </div>
+                <div class="display-5 fw-bold mb-2" id="scoreDisplay">—</div>
+
+                <div class="progress mb-3" style="height:8px">
+                  <div class="progress-bar" id="scoreBar" role="progressbar" style="width:0%; transition:width 1s ease"></div>
+                </div>
+
+                <div class="row g-2 mb-3" id="featureRow">
+                  <div class="col-6"><div class="border rounded-3 p-2 text-center bg-white"><div class="small text-muted">Pitch</div><div class="fw-bold" id="pitchVal">—</div></div></div>
+                  <div class="col-6"><div class="border rounded-3 p-2 text-center bg-white"><div class="small text-muted">Echolalia</div><div class="fw-bold" id="echoVal">—</div></div></div>
+                  <div class="col-6"><div class="border rounded-3 p-2 text-center bg-white"><div class="small text-muted">Speech Rate</div><div class="fw-bold" id="rateVal">—</div></div></div>
+                  <div class="col-6"><div class="border rounded-3 p-2 text-center bg-white"><div class="small text-muted">Long Pauses</div><div class="fw-bold" id="pauseVal">—</div></div></div>
+                </div>
+
+                <p class="small fw-semibold text-muted mb-1">Transcript</p>
+                <div class="border rounded-3 p-2 bg-white small fst-italic" id="transcriptBox" style="max-height:120px; overflow-y:auto">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/speech.js"></script>
+{% endblock %}

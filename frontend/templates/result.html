@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurolyn — ASD Screening Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Theme Variables */
+        :root {
+            --bg-body: #070d19;
+            --card-main: #0f192e;
+            --border-glow: #1e2d4a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #00b4d8;
+            --hero-grad: linear-gradient(145deg, #0e1e38 0%, #091324 100%);
+            --hero-border: #1e365d;
+        }
+
+        /* Light Mode Overrides */
+        [data-theme="light"] {
+            --bg-body: #f8fafc;
+            --card-main: #ffffff;
+            --border-glow: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-blue: #0284c7;
+            --hero-grad: linear-gradient(145deg, #f1f5f9 0%, #e2e8f0 100%);
+            --hero-border: #cbd5e1;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.2px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(135deg, #0a1424 0%, #060b14 100%);
+            border-bottom: 1px solid #1e2d4a;
+            backdrop-filter: blur(10px);
+        }
+        [data-theme="light"] .navbar-custom {
+            background: linear-gradient(135deg, #0f1f3d 0%, #0a1424 100%);
+            border-bottom: 1px solid #0f1f3d;
+        }
+
+        /* Hero Fusion Glass Panel */
+        .fusion-hero-card {
+            background: var(--hero-grad);
+            border: 1px solid var(--hero-border);
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Custom Progress Trackers */
+        .progress-custom {
+            background-color: var(--border-glow) !important;
+            border-radius: 50px;
+            overflow: hidden;
+            height: 10px !important;
+        }
+
+        /* Premium Module Grid Cards */
+        .module-premium-card {
+            background: var(--card-main);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .module-premium-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Portal Control Action Buttons */
+        .btn-portal-action {
+            background: var(--card-main);
+            color: var(--text-main);
+            border: 1px solid var(--border-glow);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .btn-portal-action:hover {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+            transform: translateY(-1px);
+        }
+
+        /* Theme Toggle Button Style */
+        .theme-toggle-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .theme-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Micro-badges for metrics */
+        .metric-badge {
+            background: var(--bg-body);
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.82rem;
+            border: 1px solid var(--border-glow);
+            font-family: monospace;
+        }
+
+        .btn-premium-pdf {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+        }
+
+        hr { border-top: 1px solid var(--border-glow); opacity: 1; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-screen" data-theme="dark">
+
+    <nav class="navbar navbar-custom navbar-dark shadow-sm px-4 py-3">
+        <div class="container-fluid flex-nowrap">
+            <span class="navbar-brand mb-0 h1 d-flex align-items-center gap-2 fw-bold text-white">
+                <span class="d-inline-block text-center bg-primary rounded-3 text-white fw-extrabold" style="width:32px; height:32px; line-height:32px; font-size:1.1rem;">N</span>
+                Neurolyn <span class="text-primary fw-light">ASD Core Pipeline</span>
+            </span>
+            <div class="d-flex align-items-center gap-3">
+                <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()">
+                    <i class="bi bi-sun-fill me-2" id="themeIcon"></i><span id="themeText">Light Mode</span>
+                </button>
+                <span class="badge bg-secondary-subtle text-white-50 px-3 py-2 border border-secondary border-opacity-20" style="border-radius:8px; font-size:0.85rem;">
+                    <i class="bi bi-calendar3 me-2"></i><span id="current-date"></span>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5 flex-grow-1">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3 pb-3 border-bottom border-dark-subtle">
+            <div>
+                <h1 class="fw-extrabold mb-1" style="font-size: 2.2rem; letter-spacing: -0.5px;">Diagnostic Analytics Portal</h1>
+                <p class="text-muted mb-0" style="font-size: 0.95rem;">Multi-Modal Decision Fusion Systems Dashboard</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn-portal-action" onclick="recalibrateFusion()">
+                    <i class="bi bi-arrow-repeat me-2"></i>Recalibrate Weights
+                </button>
+                <button class="btn-portal-action" onclick="checkPipelineStatus()">
+                    <i class="bi bi-cpu me-2"></i>System Status
+                </button>
+            </div>
+        </div>
+
+        <div id="fusionError" class="alert alert-danger d-none my-3 border-0 shadow" style="background:#421515; color:#fecaca; border-left: 5px solid #ef4444; border-radius:12px;" role="alert"></div>
+
+        <div id="fusionPanel" class="mb-5">
+            <div class="text-center p-5 rounded-4 shadow-sm" style="background: var(--card-main); border: 1px dashed var(--border-glow);">
+                <div class="spinner-border text-primary mb-3" style="width: 2.5rem; height: 2.5rem;" role="status"></div>
+                <h5 class="fw-bold mb-1">Calculating cross-modal weights...</h5>
+                <p class="text-muted small mb-0">Running structural fusion engine and cross-mapping metrics.</p>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 mb-4">
+            <div style="width:4px; height:24px; background:var(--accent-blue); border-radius:4px;"></div>
+            <h4 class="fw-bold mb-0" style="font-size: 1.35rem; letter-spacing: -0.3px;">Analytical Pipeline Modules Breakdown</h4>
+        </div>
+
+        <div class="row g-4" id="moduleCards">
+            </div>
+
+        <div class="card shadow-sm my-5 border-0 bg-opacity-10" style="background:#251212; border-left: 4px solid #ef4444 !important; border-radius:14px;">
+            <div class="card-body p-4">
+                <div class="d-flex gap-3 align-items-start">
+                    <i class="bi bi-exclamation-triangle-fill text-danger fs-4 mt-1"></i>
+                    <div>
+                        <h6 class="fw-bold text-danger-emphasis mb-1" style="letter-spacing: 0.3px;">IMPORTANT CLINICAL DISCLAIMER</h6>
+                        <p class="text-muted small mb-0" style="line-height:1.6; text-align:justify;">
+                            This automated screening portal acts strictly as an AI-driven clinical support validation engine. It does not constitute a definitive psychiatric, medical, or therapeutic diagnosis. All predictive metrics and outputs generated across the multi-modal orchestration pipeline must be systematically verified by a certified clinician before planning or execution of medical pathways.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-4 text-white-50 mt-auto navbar-custom" style="font-size: 0.85rem; letter-spacing: 0.2px;">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center opacity-75">
+            <span>&copy; 2026 Neurolyn Project Stack — SSUET Computer Engineering Team.</span>
+            <span class="badge bg-danger text-white px-2 py-1" style="font-size:0.75rem; letter-spacing:0.5px;">CONFIDENTIAL MEDICAL DATA</span>
+        </div>
+    </footer>
+
+    <script src="/static/js/results.js"></script>
+    <script>
+        // Set dynamic modern local time mapping
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'short', year: 'numeric'
+        });
+
+        // 🌓 Theme Switcher Logic
+        function toggleTheme() {
+            const body = document.body;
+            const btnIcon = document.getElementById('themeIcon');
+            const btnText = document.getElementById('themeText');
+
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                btnIcon.className = "bi bi-moon-fill me-2";
+                btnText.innerText = "Dark Mode";
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                btnIcon.className = "bi bi-sun-fill me-2";
+                btnText.innerText = "Light Mode";
+            }
+        }
+
+        // 🛠️ Control Button Actions Helpers (REAL API LOGIC CONNECTED)
+        async function checkPipelineStatus() {
+            try {
+                // app.py ke real core check endpoint ko hit kar raha hai
+                const response = await fetch('/api/health');
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert(`✅ Neurolyn Pipeline Status: ${data.status.toUpperCase()}\n📦 Stack Version: ${data.version}\n🚀 System Status: Active & Operational on SSUET servers.`);
+                } else {
+                    alert("⚠️ Pipeline Status: Operational anomaly detected inside backend stacks.");
+                }
+            } catch (error) {
+                alert("🚨 Backend Disconnected: Server connection timed out. Please check if app.py is running in PyCharm terminal!");
+            }
+        }
+
+        function recalibrateFusion() {
+            alert("🔄 Multi-Modal Matrix: Re-adjusting neural weights and cross-modal metrics...");
+
+            // Agar storage mein real data components hain unhein process karega, nahi to reload kark data flush
+            if (typeof runFusion === "function" && window._fusionPayload) {
+                runFusion(window._fusionPayload.scores);
+            } else {
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
